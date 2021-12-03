@@ -1,5 +1,7 @@
 # Implicit Grant
 
+Used by public type clients. Not by confidential clients, cause access_token is in url fragment, not usable by server. 
+
 [rfc6749#section-4.2](https://datatracker.ietf.org/doc/html/rfc6749#section-4.2)
 
 ## Authorization Request
@@ -29,3 +31,8 @@ Http GET request to the redirect_uri endpoint, in uri fragment (#...) not in que
 - Optional
   - scope required if different from request
   - state required if was present in code request
+
+```text
+HTTP/1.1 302 Found
+Location: http://example.com/cb#access_token=2YotnFZFEjr1zCsicMWpAA&state=xyz&token_type=example&expires_in=3600
+```

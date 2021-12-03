@@ -1,5 +1,7 @@
 # Authorization Code Grant
 
+Used by any type of client. If client is public then PKCE is required.
+
 [rfc6749#section-4.1](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1)
 [rfc7636](https://datatracker.ietf.org/doc/html/rfc7636)
 
@@ -32,7 +34,7 @@ Http GET request to the redirect_uri endpoint
 Query params:
 
 - Required
-  - code
+  - code (disposable & sort living, max 10 mn)
   - state required if was présent in code request
 
 With PKCE: ~
@@ -66,6 +68,7 @@ With PKCE:
 ## Access Token Response
 
 In response body as JSON, with Cache-Control: no-store, Pragma: no-cache
+Content-Type: application/json;charset=UTF-8
 
 - Required
   - access_token
@@ -75,3 +78,20 @@ In response body as JSON, with Cache-Control: no-store, Pragma: no-cache
 - Optional
   - scope required if different from request
   - refresh_token
+
+```text
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+Cache-Control: no-store
+Pragma: no-cache
+```
+```json
+{
+    "access_token":"2YotnFZFEjr1zCsicMWpAA",
+    "token_type":"example",
+    "expires_in":3600,
+    "refresh_token":"tGzv3JOkF0XG5Qx2TlKWIA",
+    "scope": "profile role",
+    "example_parameter":"example_value"
+}
+```
