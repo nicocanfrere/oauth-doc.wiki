@@ -49,15 +49,36 @@ Body params:
   - grant_type=authorization_code
   - code
   - redirect_uri
-  - client_id
+  - client_id can be set in Authorization header for confidential clients with client_secret
   - client_secret for confidential type if not in Authorization header (if public type, no client_secret, use PKCE)
   
 client_secret: Clients type public have no client secret, use PKCE.
 
-client_secret set in Authorization header:
+client_i & client_secret set in Authorization header:
 ```text
-Authorization: Basic (BASE64URL-ENCODE(client_secret))
+Authorization: Basic (BASE64URL-ENCODE(client_id:client_secret))
 ```
+
+```text
+POST /token HTTP/1.1
+Host: server.example.com
+Authorization: Basic czZCaGRSa3F0MzpnWDFmQmF0M2JW
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=authorization_code&code=xxxxx&redirect_uri=https%3A%2F%2Fmonsite.org%2Fcb
+```
+```text
+POST /token HTTP/1.1
+Host: server.example.com
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=authorization_code&client_id=zzz&client_secret=aaaa&code=xxxxx&redirect_uri=https%3A%2F%2Fmonsite.org%2Fcb
+```
+
+
+
+
+
 [see rfc2617](https://datatracker.ietf.org/doc/html/rfc2617)
 
 With PKCE:

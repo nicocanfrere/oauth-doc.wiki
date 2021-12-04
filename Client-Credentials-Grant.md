@@ -20,6 +20,23 @@ client_id & client_secret set in Authorization header:
 Authorization: Basic (BASE64URL-ENCODE(client_secret:client_secret))
 ```
 
+```text
+POST /token HTTP/1.1
+Host: server.example.com
+Authorization: Basic czZCaGRSa3F0MzpnWDFmQmF0M2JW
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials
+```
+```text
+POST /token HTTP/1.1
+Host: server.example.com
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials&client_id=xxxxx&client_secret=xxxxx
+```
+
+
 ## Access Token Response
 
 In response body as JSON, with Cache-Control: no-store, Pragma: no-cache
