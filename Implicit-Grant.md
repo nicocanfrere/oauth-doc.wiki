@@ -1,5 +1,7 @@
 # Implicit Grant
 
+**deprecated, use Authorization Code Grant with PKCE instead**
+
 Used by public type clients. Not by confidential clients, cause access_token is in url fragment, not usable by server. 
 
 [rfc6749#section-4.2](https://datatracker.ietf.org/doc/html/rfc6749#section-4.2)
